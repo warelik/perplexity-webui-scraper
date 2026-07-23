@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from perplexity_webui_scraper.api.auth import ClientPool, extract_token
 from perplexity_webui_scraper.api.conversation_cache import ConversationCache
 from perplexity_webui_scraper.api.helpers import build_conversation_config, build_query_and_files
+from perplexity_webui_scraper.api.session_resolve import resolve_session_token
 from perplexity_webui_scraper.api.schemas.request import ChatCompletionRequest
 from perplexity_webui_scraper.api.schemas.response import (
     ChatCompletionChunk,
@@ -57,7 +58,7 @@ async def chat_completions(
     except Exception as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
-    token = extract_token(authorization)
+    token = resolve_session_token(extract_token(authorization))
 
     try:
         ext = request.perplexity

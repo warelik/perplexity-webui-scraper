@@ -18,6 +18,14 @@ Python scraper to extract AI responses from [Perplexity's](https://www.perplexit
 
 ---
 
+## Fork: gateway session store
+
+Этот fork ([warelik/perplexity-webui-scraper](https://github.com/warelik/perplexity-webui-scraper)) добавляет stub `API_KEYS` (default `123456`) и encrypted local session store для CPA/MCP без сырого session token в клиентских конфигах.
+
+Подробности: [docs/GATEWAY_SESSION.md](./docs/GATEWAY_SESSION.md). Upstream: [henrique-coder/perplexity-webui-scraper](https://github.com/henrique-coder/perplexity-webui-scraper).
+
+---
+
 ## What is this?
 
 This library lets you interact with Perplexity AI programmatically using the same web endpoints as the browser — no official API key required. It supports conversations, file uploads, streaming, an MCP server for AI agents, and a drop-in OpenAI-compatible REST API.

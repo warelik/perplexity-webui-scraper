@@ -146,14 +146,49 @@ def setup() -> None:
 cli.add_typer(chat_app)
 
 
-@cli.command(name="token")
+token_app = Typer(
+    name="token",
+    help="Obtain or save a Perplexity session token.",
+    invoke_without_command=True,
+    no_args_is_help=False,
+)
+
+
+@token_app.callback(invoke_without_command=True)
 def token(
-    email: Annotated[str | None, Argument(help="Your Perplexity account email.")] = None,
+    ctx: Context,
+    email: Annotated[
+        str | None,
+        Option("--email", "-e", help="Perplexity account email for the OTP wizard."),
+    ] = None,
 ) -> None:
-    """Generate a Perplexity session token via email OTP or magic link."""
+    """Generate a Perplexity session token via email OTP or magic link.
+
+    Run without a subcommand to start the OTP wizard. Use ``token set`` to
+    save an existing session token.
+    """
+    if ctx.invoked_subcommand is not None:
+        return
+
     from perplexity_webui_scraper.cli.commands.get_session_token import run  # noqa: PLC0415
 
     run(email)
+
+
+@token_app.command("set")
+def token_set(
+    value: Annotated[
+        str | None,
+        Argument(help="Session token to save (or omit to read stdin / prompt)."),
+    ] = None,
+) -> None:
+    """Save a session token to encrypted local storage."""
+    from perplexity_webui_scraper.cli.commands.set_token import run as run_set  # noqa: PLC0415
+
+    run_set(value)
+
+
+cli.add_typer(token_app)
 
 
 @cli.command(name="api")
